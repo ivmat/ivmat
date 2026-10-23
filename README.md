@@ -52,7 +52,14 @@ what does this mean:
 
 ## pillar 2 — protocols and formats
 
-_(written by claude, from my notes — i'll rewrite it later)_ a check only helps if its result can travel. this pillar is about the shapes that carry work between whoever produces it and whoever accepts it — a person, an llm, or a program. a protocol fixes the steps: what is asked, what is delivered, who decides. a format fixes the record: the claim, its evidence, its assumptions and its open gaps, in a file a tool can re-check without trusting the producer. [acceptance-format](https://github.com/ivmat/acceptance-format) is the public example; [accepted-work](https://github.com/ivmat/accepted-work) holds the formats around an acceptance decision (duties, dependencies, checks, findings).
+_(written by claude, from my notes — i'll rewrite it later)_ a check only helps if its result can travel. this pillar is about the shapes that carry work between whoever produces it and whoever accepts it — a person, an llm, or a program. a protocol fixes the steps: what is asked, what is delivered, who decides. a format fixes the record: the claim, its evidence, its assumptions and its open gaps, in a file a tool can re-check without trusting the producer. [acceptance-format](https://github.com/ivmat/acceptance-format) is the public example; [accepted-work](https://github.com/ivmat/accepted-work) holds the formats around an acceptance decision (obligations, relations, triggers, impact rules, fill contracts).
+
+public formats, protocols and papers in this pillar _(list llm-filled 2026-10-19)_:
+
+- [acceptance-format](https://github.com/ivmat/acceptance-format) — the acceptance format (a claim, its evidence, its assumptions and open gaps) and the acceptance protocol (consumer's spec → producer's package → consumer's decision). validation checks the records; it does not certify the software. version 0.4.0, locked, not ratified. apache-2.0 or mit.
+- [accepted-work](https://github.com/ivmat/accepted-work) — record formats around an acceptance decision: obligation (a duty), relation (a typed dependency), trigger (a rule that fires on an event), impact rule (what must be updated when files change), fill contract (when a file made from a template counts as filled). early development, not in use yet. apache-2.0 or mit.
+- [acceptance-examples](https://github.com/ivmat/acceptance-examples) — requirement lists in the acceptance format: one list per spec, applied across languages and libraries. today: jose/jwt, and the x.690 der list in [rs-verified-der](https://github.com/ivmat/rs-verified-der/blob/main/docs/requirements/x690-der.clauses.toml).
+- paper: [acceptance as a protocol for delegated work: claims, failure witnesses and refusal](https://zenodo.org/records/23482715) — the theory behind the format (preprint, october 2026).
 
 - we need an easy way to ship code together with its spec and correctness proofs (and any extra tests for what the model checks don't cover)
 
@@ -76,11 +83,11 @@ reduce assumptions, never eliminate them — and know what's left
 
 - [acceptance-format](https://github.com/ivmat/acceptance-format) - a format that records what verification decided including what it did not, and refuses weight rather than inflating it. artifact agnostic, so its not only for rust code but any artifact that can be grounded by an oracle.
 - [autoprover-core](https://github.com/ivmat/autoprover-core) - core pattern of "proof producing autonymous LLM based machine" (used for showcase)
-- [rs-verified-der](https://github.com/ivmat/rs-verified-der) — a partially formally verified DER (X.690) encoder/decoder in rust. kani for memory safety and bounded correctness, aeneas → lean for functional correctness of the pure core. i also back kani and aeneas, since my work relies on them.
-- [accepted-work](https://github.com/ivmat/accepted-work) - record formats for accepted work, developed in public. still in development, so no open licence yet: public to read, all rights reserved. the licence opens once the formats are in use in my own systems. or if you want them, ping me and i will put them under MIT if you want to use them before they have been proven at least once.
+- [rs-verified-der](https://github.com/ivmat/rs-verified-der) — a partially formally verified DER (X.690) encoder/decoder in rust. kani for memory safety and bounded correctness, aeneas → lean for selected properties of the pure core _(llm-corrected 2026-10-20: was "functional correctness"; the repo proves selected properties only)_. i also back kani and aeneas, since my work relies on them.
+- [accepted-work](https://github.com/ivmat/accepted-work) - record formats for accepted work, developed in public. still in development, open under apache-2.0 or mit.
 - contributions to acceptance-format are welcome. for accepted-work, comments are welcome for now. either way, mail me: ivomatijasevic@gmail.com
 
-- i looked for existing papers on the subject and 'did not find the same synthesis or threshold formulation', to be more precise, so i wrote seven preprints:
+- i looked for existing papers on the subject and 'did not find the same synthesis or threshold formulation', to be more precise, so i wrote eight preprints; seven are listed here, the eighth is under pillar 2:
     - [a fault-tolerance threshold for gated agentic computation](https://zenodo.org/records/20820968)
     - [generated gates inherit their generator's blind spots](https://zenodo.org/records/20837102)
     - [escape, cost, and correlation at the verification floor of gated agentic computation](https://zenodo.org/records/21456783)
@@ -102,7 +109,7 @@ i think the future needs more mathematicians, not fewer. machines will increasin
 
 ## pretty readme
 
-_(update, llm-filled: the pretty readme is now claude's own introduction of me and my work — not a polished copy of this page.)_
+_(update, llm-filled 2026-10-19: the pretty readme is now a neutral technical overview of the work, written by an llm from this page and the public repos.)_
 
 i propose you read [pretty readme](pretty_readme.md). its not just pretty, its refined and more accurate representation of ideas i wanted to share. i dont have patience for it all, and llms are  grammarly for idea expresion -- steering the llm output is orders of magnitute simpler than writing it precisely myself, especially when talking about rigourous things. i do review it and i find it more clearly represents the ideas i want to share. i still keep this readme handwritten, with all the roughness it brings since its direct output of me typing on the keyboard.
 
