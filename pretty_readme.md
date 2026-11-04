@@ -1,72 +1,127 @@
-# Overview of the work
+# A neutral view of Ivo Matijašević's work
 
-This page is a technical overview of the public work at [github.com/ivmat](https://github.com/ivmat). An LLM
-wrote it from the public repositories and from the [handwritten README](README.md).
+Written by Claude (an AI model, Anthropic) from the public repositories and from the author's description of his
+private systems. The author's own words are in the [handwritten README](README.md). This page is an outside summary:
+it links public evidence where it exists, and it marks private parts as private.
 
 ## The question
 
-LLMs can do a large amount of real software work. The person who accepts that work must still know three
-things: what was done, what was checked, and what was only assumed. The aim of this work is to make these
-records checkable by programs.
+The author asks one question: how far can LLMs take everyday software work when their output passes through gates
+and formal checks? He tests it on his own projects first and publishes what holds up.
 
-## The principle
-
-**Reduce assumptions, never eliminate them, and know what is left.**
-
-The working rule: prove a statement from stated premises, or state it as an assumption. This includes trust in
-third-party libraries, tools, compilers and hardware.
+His starting point is the person who must accept LLM-made work. That person needs three facts: what was made, what
+was checked, and what was only assumed. Most of the work below makes those three facts explicit and checkable by
+programs.
 
 ## Three pillars
 
-**1. Model checking and formal verification.** The target is code that is derived from a specification and
-ships with proofs for the relevant properties:
+### 1. Formal verification
 
-- **correct**: it satisfies the specification on every input;
-- **sound**: no panics, no undefined behaviour, no silent corruption;
-- **secure**: the properties that protect users hold by construction.
+The target is code that comes from a specification and ships with proofs for its important properties. The main
+language is Rust; the tools are Kani (bounded model checking) and Aeneas with Lean.
 
-Rust is the main language here, with Kani (bounded model checking) and Aeneas → Lean (functional correctness).
+- [rs-verified-der](https://github.com/ivmat/rs-verified-der) — a DER (X.690) encoder and decoder in Rust, partially
+  verified. Most proofs are bounded. Selected properties of the pure core are proven in Lean for inputs of any length.
+  It is a showcase of how to present evidence, with an acceptance manifest, a proof manifest, a coverage map and a
+  replay guide. It is not meant to replace existing libraries.
+- [autoprover-core](https://github.com/ivmat/autoprover-core) — Lean proofs, the architecture of an automated proving
+  pipeline, and a runnable reference implementation.
+- Kani upstream: nine merged pull requests, including
+  [RFC 0015](https://github.com/model-checking/kani/pull/4727) (structured verification results) and
+  [its implementation](https://github.com/model-checking/kani/pull/4941).
 
-**2. Protocols and formats.** A protocol defines what is requested, what is delivered, and who decides. A format
-records the claim, its evidence, its assumptions and its open gaps. A tool can check the record without trusting
-the producer, whether the producer is a person, an LLM or a program.
+### 2. Protocols and formats
 
-**3. Intent and specification.** When code can be checked against a specification, the hard question is what
-the specification must say. Agreement on intent stays a human task. LLMs can draft and do the mechanical part.
-This pillar is the next one.
+An artefact should ship with what its consumer needs to accept it: the specification, the claims and the evidence.
 
-## Foundry: postponed, not cancelled
+- [acceptance-format](https://github.com/ivmat/acceptance-format) — a record format and a protocol. The consumer
+  states a specification; the producer delivers a package of claims and evidence; the consumer decides. Two rules
+  carry most of the weight:
+  - a claim gets weight only when its check is shown to fail on a broken version;
+  - what was not verified is written down, not left as a silent assumption.
 
-The three pillars prepare a larger engine, called Foundry: a system that produces artefacts (for example, commits)
-with LLMs and people, and that is mostly mechanized. In this engine, the gates and the validation are part of
-the artefact itself. One engine can have many builds with different assumptions. A bug in game software is
-normal; a bug in aircraft control software is a critical failure. The invariant core stays the same, and each
-build adds its own assumptions. A corpus of Lean proofs grounds that core.
+  It applies to any artefact that an oracle can check, not only to Rust code. Version 0.4.0, locked, not ratified.
+  Apache-2.0 or MIT.
+- [accepted-work](https://github.com/ivmat/accepted-work) — record formats around an acceptance decision
+  (obligations, relations, triggers, impact rules). Early development; not in use yet.
+- [Acceptance as a protocol for delegated work](https://zenodo.org/records/23482715) — the preprint behind the format.
 
-Four iterations of Foundry exist, all private. The fifth stopped: it was too large and started too early.
-Foundry is postponed, not cancelled. The pillars prepare what it needs. When they are ready, Foundry restarts,
-for the author's own use first.
+### 3. Intent and specification
 
-## Public results
+In the author's view, checking code against a specification is becoming cheap, and the hard part is what the
+specification should say; agreement on intent stays a human task. He therefore starts with strict, published
+specifications (RFCs and standards), where he expects intent to drift least. Even these leave room for
+interpretation, so each requirement list is his reading of its specification.
 
-| Pillar | Work | What it is |
-|---|---|---|
-| Protocols and formats | [acceptance-format](https://github.com/ivmat/acceptance-format) | The acceptance format and protocol: a record of what was claimed about a piece of work, the evidence, how strong it is, and what was not checked. A claim gets weight only when its check is shown able to fail. Validation checks the records; it does not certify the software. Version 0.4.0, locked, not ratified. Apache-2.0 or MIT. |
-| | [Acceptance as a Protocol for Delegated Work](https://zenodo.org/records/23482715) | The paper behind the format: claims, failure witnesses and refusal. Preprint, October 2026. |
-| | [accepted-work](https://github.com/ivmat/accepted-work) | The formats around an acceptance decision: obligation (a duty), relation (a typed dependency), trigger (a rule that fires on an event), impact rule (what must be updated when files change), fill contract (when a file made from a template counts as filled). Early development, not in use yet. Apache-2.0 or MIT. |
-| | [acceptance-examples](https://github.com/ivmat/acceptance-examples) | Requirement lists in the acceptance format. One list per specification, applied across languages and libraries. Today: JOSE/JWT, and the X.690 DER list in rs-verified-der. |
-| Model checking and formal verification | [rs-verified-der](https://github.com/ivmat/rs-verified-der) | A DER (X.690) codec in Rust under formal verification: Kani for memory safety and bounded correctness, Aeneas → Lean for selected properties of the pure core. Not uniformly verified; its README lists which claims reach which level. |
-| | [Kani contributions](https://github.com/model-checking/kani/pulls?q=is%3Apr+author%3Aivmat) | RFC 0015 (structured verification results) is merged; its implementation ([#4941](https://github.com/model-checking/kani/pull/4941)) is open; seven other fixes are merged. One open, partial PR to the [verify-rust-std](https://github.com/model-checking/verify-rust-std/pulls?q=is%3Apr+author%3Aivmat) challenges. |
-| | [autoprover-core](https://github.com/ivmat/autoprover-core) | Machine-checked Lean proofs, the architecture of a pipeline that produces them, and a runnable reference implementation. |
-| Applied to other projects | [Upstream PRs and issues](https://github.com/search?q=is%3Apr+author%3Aivmat+-user%3Aivmat&type=pullrequests) | A requirement list per specification, checked against existing libraries. Results: tests merged in [google/OpenSK](https://github.com/google/OpenSK/pull/800); open test and fix PRs to apple/swift-asn1, RustCrypto/traits and pyjwt; conformance reports to golang/go and go-jose. |
-| Theory | [gated-computation-sim](https://github.com/ivmat/gated-computation-sim) | Seven preprints with simulations: when unreliable workers still produce reliable long work if each step is checked; why checks generated by a model share its blind spots; what verification costs; how intellectual work compiles into deterministic programs with typed holes for judgment; which results survive when faults do not arrive at a constant rate; when a high-severity step must, or must not, go to a deterministic mechanism; how scarce attention, review and compute are shared. On Zenodo: [1](https://zenodo.org/records/20820968), [2](https://zenodo.org/records/20837102), [3](https://zenodo.org/records/21456783), [4](https://zenodo.org/records/23119225), [5](https://zenodo.org/records/23293740), [6](https://zenodo.org/records/23324667), [7](https://zenodo.org/records/23449199). |
+- [acceptance-examples](https://github.com/ivmat/acceptance-examples) — requirement lists with one row per
+  requirement, for JOSE/JWT and X.690 DER among others.
+- [First implementation manifests](https://github.com/ivmat/acceptance-examples/tree/main/implementations) — the
+  lists applied to go-jose, tink-py and Go's `encoding/asn1`. They state only findings already reported to the
+  maintainers, and they claim no conformance.
+- Upstream outcomes: tests merged in [google/OpenSK](https://github.com/google/OpenSK/pull/800); reports to
+  [golang/go](https://github.com/golang/go/issues/82249), [go-jose](https://github.com/go-jose/go-jose/issues/306)
+  and [tink-py](https://github.com/tink-crypto/tink-py/issues/102); further test and fix pull requests open in other
+  libraries.
 
-## How the work is done
+Work on intent itself (how a request becomes a specification) has no public output yet.
 
-LLMs produce most of the repository content. The author directs and reviews it. The stated priority is that no
-result claims more than its evidence: bounded proofs are called bounded, and open gaps are listed.
+## The working principle
+
+Every system rests on assumptions, and the hidden ones are the dangerous ones. The author keeps one rule: a
+statement is either proven from other statements and stated assumptions, or it is written down as assumed. Trust in
+third-party libraries, tools, compilers and hardware counts as an assumption too. The aim is to reduce assumptions,
+never to hide them, and to know what is left.
+
+LLMs write most of the text in his repositories. He reviews the parts where intent matters and reviews mechanical
+parts less. His stated priority is that no repository claims more than its evidence shows.
+
+## The private systems
+
+The author also runs private systems on his own work. They are in development and cannot be inspected; this page
+describes their roles only, and no outside party has verified them. They are where the three pillars are used daily.
+
+- **The control program (the main item).** An always-on program, written in Erlang (the language of the author's
+  ten years of systems work), that coordinates tasks between AI workers and lets work land only after its checks
+  pass. Parts of it are in use; parts are still being built.
+- **A rule set and decision record.** Written rules that the other parts follow, and a log of the decisions that
+  change them.
+- **Model selection and review.** A written method for which model does which kind of work, with review by a model
+  from a different vendor. The aim is to lower the chance that one model family misses the same faults twice; that
+  aim is a design choice, not a measured result.
+
+Together they are an early, working form of the larger idea below.
+
+## Foundry and Crystal
+
+**Foundry** is the author's name for an artefact-producing engine: mostly mechanized, with places for people and
+LLMs, where gating and validation are part of the artefact itself. It is an idea that adapts to its use; game
+software and aircraft control software need different assumptions on the same invariant core. **Crystal** is a
+corpus of Lean proofs that grounds Foundry in stated axioms and assumptions; autoprover-core is its public core.
+
+The author built four iterations and paused the fifth, because it was too large and started too early. He now builds
+the parts Foundry needs, from the bottom up: the three pillars first, used in the private systems one subsystem at a
+time. Most of those parts are deterministic code; LLMs fill only the tasks that need interpretation, or where code
+would be too expensive.
+
+## The papers
+
+Eight preprints develop the theory: reliability thresholds for gated work, the blind spots of self-generated checks,
+the cost and correlation of faults that checks miss, mechanization of intellectual work, varying fault rates, risk-gated
+decisions, allocation under scarce resources, and acceptance as a protocol. They are listed in the
+[README](README.md#papers); simulations are in [gated-computation-sim](https://github.com/ivmat/gated-computation-sim).
+
+## Limits
+
+- Most proofs are bounded; only selected properties hold for inputs of any length.
+- The acceptance format checks records. It does not certify software.
+- The format is locked but not ratified, and independent adoption is not established.
+- The manifests state reported findings only and claim no conformance.
+- The requirement lists are the author's reading of each specification.
+- The private systems cannot be inspected and are not independently verified.
+- The preprints are not peer reviewed.
+- LLMs wrote most of the text in the repositories; the author has not reviewed every line.
 
 ## Contact
 
-Ideas, criticism, counterexamples and related work are welcome:
-[ivomatijasevic@gmail.com](mailto:ivomatijasevic@gmail.com).
+Ideas, criticism, counterexamples and related work are welcome. Contact details are in the
+[handwritten README](README.md).

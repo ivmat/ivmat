@@ -1,41 +1,29 @@
 ## in few words
 
-my goal: see how far llms plus formalization can take everyday software work, starting with my own projects, and share what holds up.
+goal: see how far llms plus gating and formalization can take us, starting with my own projects, and share what holds up.
 
-reduce assumptions, never eliminate them — and know what's left.
-also, formalize.
-also also, check [acceptance-format](https://github.com/ivmat/acceptance-format) - i consider this first useful public repo i have and would suggest you try to use it on your system.
+reduce assumptions, never silently omit them — and know what's left.
+
+also, check [acceptance-format](https://github.com/ivmat/acceptance-format).
+
+try it on your own system - clarify actual requirements and see if your system is compliant to the spec and that your tests properly verify things they should, i.e implementations is up to the requirements.
+
+ideas, criticism, counterexamples and similar work are welcome: [ivomatijasevic@gmail.com](mailto:ivomatijasevic@gmail.com).
 
 ## preface
 
-why does this page exist? because i want to share how i envision what software production will be in 10 years, not bound by legacy limitations. also i would like to find people interested in same topics and results. especially if you have any more ideas, critcisms, counterexamples or similar work ( ivomatijasevic@gmail.com ).
+why does this page exist? because i want to share how i envision what software (in general artefact) production will be in 10 years, not bound by legacy limitations. also i would like to find people interested in same topics and results. especially if you have any more ideas, critcisms, counterexamples or similar work ( ivomatijasevic@gmail.com ).
 
-i am quite confident we are nowhere near the end what the combination of human ingenuity and llms and the missing element in my view, formalization, can bring. 
+missing element in building larger things without faults are the 3 pillars bellow. in short, formalization and grounding of logic, assumptions, defintions and protocols.
 
 i do work here in my personal time as a personal project - i want to build a system that automates many aspects of my life but also would like to share findings with the world. other reason why i publicize most of it: to show the world i know what i'm talking about and direction of what im doing (most of the time). a short talk or mail correspondance doesnt show much and i am not involed in academia.... so best way is to show and produce something useful to the world in open format.
 
-## me
-- masters in math and CS
-- 10+ years in Erlang systems
+## what i work on now
 
-## foundry engine and crystal
-
-i started with the idea of foundry and the underlying crystal - just my ilustative way to describe it. ive built 4 iterations of foundry and stopped on 5th - too large of a project and started way too early. every pillar below is really a pillar for the foundry...
-
-to explain what it is - an artefact producing engine with spaces for LLMs and people both but mostly mechanized - really consider an automatic code producing machine. LLMs can do this today , i understand but there is no guaranteee the code is correct. main point of foundry is the gating and valiation become critical elements of the artefact itself. but alas, it was too big of a project and is now stopped and as mentioned i now focus on 3 pillars that first need to be well developed before i consider reopening the foundry.
-
-and crytal - its a corpus of lean proofs underlyign the foundry GROUDING it in reality. autoprover core is really a crystal core however its generaliyed so it has use in verificaiton work. foundry is not one program: its an idea which can be adapted. consider producing game software and control software for airplane. you cannot model a producing engine in same way: one accepts bugs as normal but other one has a bug, well not good. so foundry can have different assumptions and definitons but - the core - is invariant. model of such foundry is in the crystal - deepest groundign possible. variant theorems are also to be added to the crystal as need grows but really every foundry build is better built to a larger crystal which grows.
-
-- of course none of the steps here are easy or really manageable by one person but i think steps are feasible and necessary longterm for llm-generated code in serious enough systems. autonymous artefact-producing-systems still need to be easily auditable, person-overridable and safe -- that's the point of "shift left" move: reduce problem-source surfaces to specs and mechanize most elements so no hidden non-wanted intend leaks into produced artefacts (in general, we talk about code, i.e commit as primiary example of a produced artefact)
-
-## pillar 1 — model checking and formal verification
-
-i feel we are going into a world of more complex applications with almost no faults: a similar jump to the one civil engineering made going from brick to reinforced concrete. build higher and stronger, but it requires deeper foundations and steel.
-in this case model checking is the steel, and depth is clarity of the assumptions, definitions and rules of the system — with the rest proven.
-
-model checking has long been used in practice in hw development, while software mostly went without it. manually written specs and proofs were too slow and too expensive (besides a few niches and academia).
+### pillar 1 — model checking and formal verification
 
 my view is that llms change the economics. writing verifiable code and actually verifying it becomes cheap at scale.
+
 i would say the future has 3 paths for software:
 
 - legacy code and apps — not optimized for llm autonomy
@@ -45,74 +33,153 @@ i would say the future has 3 paths for software:
 what does this mean:
 
 - we need good & fast & llm-friendly model checkers for the relevant languages (my assumption is rust will be most relevant in the future, so i choose to rely on kani and aeneas for now)
+
 - the most critical parts of the core of a system need to be:
-    - **CORRECT** — satisfies the SPEC on *every* input, covered by proofs and tests
-    - **SOUND** — no panics, no undefined behavior, no silent corruption
-    - **SECURE** — the properties that protect users hold by construction, not by testing effort
 
-## pillar 2 — protocols and formats
+  - **CORRECT** — satisfies the SPEC on *every* input, covered by proofs and tests
 
-_(written by claude, from my notes — i'll rewrite it later)_ a check only helps if its result can travel. this pillar is about the shapes that carry work between whoever produces it and whoever accepts it — a person, an llm, or a program. a protocol fixes the steps: what is asked, what is delivered, who decides. a format fixes the record: the claim, its evidence, its assumptions and its open gaps, in a file a tool can re-check without trusting the producer. [acceptance-format](https://github.com/ivmat/acceptance-format) is the public example; [accepted-work](https://github.com/ivmat/accepted-work) holds the formats around an acceptance decision (obligations, relations, triggers, impact rules, fill contracts).
+  - **SOUND** — no panics, no undefined behavior, no silent corruption
 
-public formats, protocols and papers in this pillar _(list llm-filled 2026-10-19)_:
+  - **SECURE** — the properties that protect users hold by construction, not by testing effort
 
-- [acceptance-format](https://github.com/ivmat/acceptance-format) — the acceptance format (a claim, its evidence, its assumptions and open gaps) and the acceptance protocol (consumer's spec → producer's package → consumer's decision). validation checks the records; it does not certify the software. version 0.4.0, locked, not ratified. apache-2.0 or mit.
-- [accepted-work](https://github.com/ivmat/accepted-work) — record formats around an acceptance decision: obligation (a duty), relation (a typed dependency), trigger (a rule that fires on an event), impact rule (what must be updated when files change), fill contract (when a file made from a template counts as filled). early development, not in use yet. apache-2.0 or mit.
-- [acceptance-examples](https://github.com/ivmat/acceptance-examples) — requirement lists in the acceptance format: one list per spec, applied across languages and libraries. today: jose/jwt, and the x.690 der list in [rs-verified-der](https://github.com/ivmat/rs-verified-der/blob/main/docs/requirements/x690-der.clauses.toml).
-- paper: [acceptance as a protocol for delegated work: claims, failure witnesses and refusal](https://zenodo.org/records/23482715) — the theory behind the format (preprint, october 2026).
+two active repos i have:
 
-- we need an easy way to ship code together with its spec and correctness proofs (and any extra tests for what the model checks don't cover)
+- [rs-verified-der](https://github.com/ivmat/rs-verified-der) - work in progress, a partially formally verified DER encoder/decoder (most proofs are bounded; selected properties are proven in lean for inputs of any length), more of a showcase rather than a library i expect to replace exising solutions. but i do plan to use it for my internal systems.
 
-- dont have patience at the moment to type it all so check pretty readme for more
+  question i try to answer: how do i show you that this DER encoder/decoder is *good*?
 
-## pillar 3 — intent and specification
+  answer is i try to do it via acceptance.
 
-llms make it easy to check code against the spec, but the hard part then is: what should the spec say. this still stays critically people endeavour due to intent agreement. (even though llms may draft and do the "mechanical" part). once llms cover model checking, our focus should move to specs.
+  - [acceptance manifest](https://github.com/ivmat/rs-verified-der/blob/main/der-verified/acceptance.toml) — claims, evidence and grades
+  - [proof manifest](https://github.com/ivmat/rs-verified-der/blob/main/PROOF_MANIFEST.md) — proven properties, bounds and assumptions
+  - [coverage](https://github.com/ivmat/rs-verified-der/blob/main/COVERAGE.md) — which X.690 rules are covered, and how
+  - [replay](https://github.com/ivmat/rs-verified-der/blob/main/REPLAY.md) — re-run the evidence yourself
+
+  - [autoprover-core](https://github.com/ivmat/autoprover-core) — lean proofs, an automated proving pipeline architecture, and a runnable reference implementation used in automating formal verication work but also as core of the crystal mentioned below.
+
+also, have few [kani upstream contributions](https://github.com/model-checking/kani/pulls?q=is%3Apr+author%3Aivmat) since it pairs well with the project. i also back kani, since my work relies on it.
+
+### pillar 2 — protocols and formats
+
+we need an easy way to ship code (or really any artefact in the world where most artefacts are partially or fully AI generateed) together with its spec and its evidence: proofs, tests, reviews (per authority) and also evidence of proofs, thest runs and signs of review of the authority.
+
+an artefact should come with what its consumer needs to accept it, not just the artefact itself. the acceptance format is one such format: a contract between the producer and the consumer (who may be the same person/organization) on what was produced, how well it was checked, and with what evidence, so the consumer can check it.
+
+two things that are most important:
+- a claim gets more weight only when its test or proof is shown to FAIL on a broken version. a check that cannot fail proves nothing. it requires mutation in code and rerun of test. manually its cumbersome but llm can do it or -- better yet, automate it in code :)
+- what was NOT VERIFIED is written down too. if something is too hard to check, the record says IT WAS NOT CHECKED rather than leave it assumed. i use it like that in my own systems, so i know it is useful. many things will stay hidden assumptions, we are all limtied and its hard to enumerate every assumption or requirement but we simply expand them as we find them or get better models which will find more of them.
+
+the format checks the records -- it does not certify the software. really it enumerates the requirements in a good way.
+
+- [acceptance-format](https://github.com/ivmat/acceptance-format) — the format (claims and their evidence) and the protocol (consumer's spec → producer's package → consumer's decision). version 0.4.0, locked, not ratified. apache-2.0 or mit. artifact agnostic, so its not only for rust code but any artifact that can be grounded by an oracle.
+- [acceptance as a protocol for delegated work](https://zenodo.org/records/23482715) — the paper behind the format (preprint).
+- [accepted-work](https://github.com/ivmat/accepted-work) — record formats around an acceptance decision: obligation, relation, trigger, impact rule, fill contract. early development, not in use yet. apache-2.0 or mit.
+
+### pillar 3 — intent and specification
+
+llms make it easy to check code against the spec, but the hard part then is: what should the spec say.
+
+this still stays critically people endeavour due to intent agreement.
+
+thats why we firstly focused doing acceptance examples on well defined RFCs - but even then they may be ambiguous.
+
+strictest specifications become the easiest in world of LLMs since intent drift is much smaller there.
+
+intent projection is one of most important items that i focus on -- but no public works on it (yet).
+
+examples of acceptance for existing RFCs and standards (still this is just our interpretation of it) - note list below is autocurrated:
+
+- [acceptance-examples](https://github.com/ivmat/acceptance-examples) — requirement lists, one row per requirement: JOSE/JWT, X.690 DER and others.
+- [first acceptance manifests](https://github.com/ivmat/acceptance-examples/tree/main/implementations) — the lists applied to go-jose, tink-py and Go's `encoding/asn1`. only findings already reported to the maintainers; no conformance claimed.
+- [X.690 DER requirement list](https://github.com/ivmat/rs-verified-der/blob/cbde6732daabf1f75a4bcd6554371f494c8d334b/docs/requirements/x690-der.clauses.toml) — the DER list used by rs-verified-der (pinned commit).
+
+applying the lists found some irregularities in code and missing test cases in public repositories.
+
+#### public plans
+
+- [acceptance roadmap](https://github.com/ivmat/acceptance-format/blob/main/ROADMAP.md) — next versions of the format
+- more acceptance manifests, one per library, in [acceptance-examples](https://github.com/ivmat/acceptance-examples)
+- requirement lists as trees: a row can split into child rows (today the lists are flat)
+- [DER verification map](https://github.com/ivmat/rs-verified-der#verification-map) — what is proven, and what is planned next
 
 ## working principle — ground what can be grounded
 
-every system rests on assumptions. the dangerous ones are the hidden ones — trust taken without ever being named. our way of work: either a statement is proven correct from other statements and/or assumptions OR it is stated as assumed.
+every system rests on assumptions. the dangerous ones are the hidden ones — trust taken without ever being named.
+
+our way of work: either a statement is proven correct from other statements and/or assumptions OR it is stated as assumed.
+
 one obvious place where we assume correctness without explicitly stating it: we trust 3rd party libs, tools, compilers, hw, etc. with llms we should make these assumptions loud... also acceptance format is created exactly for that.
 
-goal: prove the whole chain, from core assumptions up to the actual code running for a given system. meaning: we prove facts and/or correctness of the specs until we hit definitions and rules/principles good enough to prove against.
-in other words: EVERYTHING becomes mathematics, not just mathematics and theoretical physics :) — because llms make it cheap
+one of only handwritten texts in the repos i own is this one -- rest are LLM produced but mostly reviewed/adapted (the relevant ones where intent is critical. where things are mechanical i mostly do not review). priority is that repos do not overstate their results and claims while also not losing the history and all important data (and rules for llm workers).
 
-reduce assumptions, never eliminate them — and know what's left
+## foundry engine and crystal
 
-## public work today
+i started with the idea of 'foundry' and the underlying 'crystal' - just my illustrative way to describe it.
 
-- [acceptance-format](https://github.com/ivmat/acceptance-format) - a format that records what verification decided including what it did not, and refuses weight rather than inflating it. artifact agnostic, so its not only for rust code but any artifact that can be grounded by an oracle.
-- [autoprover-core](https://github.com/ivmat/autoprover-core) - core pattern of "proof producing autonymous LLM based machine" (used for showcase)
-- [rs-verified-der](https://github.com/ivmat/rs-verified-der) — a partially formally verified DER (X.690) encoder/decoder in rust. kani for memory safety and bounded correctness, aeneas → lean for selected properties of the pure core _(llm-corrected 2026-10-20: was "functional correctness"; the repo proves selected properties only)_. i also back kani and aeneas, since my work relies on them.
-- [accepted-work](https://github.com/ivmat/accepted-work) - record formats for accepted work, developed in public. still in development, open under apache-2.0 or mit.
-- contributions to acceptance-format are welcome. for accepted-work, comments are welcome for now. either way, mail me: ivomatijasevic@gmail.com
+what it is - an artefact producing engine with spaces for LLMs and people both but mostly mechanized - really consider an automatic code producing machine. LLMs can do this today, i understand but there is no guarantee the code is correct. main point of foundry is the gating and validation become critical elements of the artefact itself.
 
-- i looked for existing papers on the subject and 'did not find the same synthesis or threshold formulation', to be more precise, so i wrote eight preprints; seven are listed here, the eighth is under pillar 2:
-    - [a fault-tolerance threshold for gated agentic computation](https://zenodo.org/records/20820968)
-    - [generated gates inherit their generator's blind spots](https://zenodo.org/records/20837102)
-    - [escape, cost, and correlation at the verification floor of gated agentic computation](https://zenodo.org/records/21456783)
-    - [progressive semantic mechanization: compiling intellectual work into deterministic programs with typed semantic holes](https://zenodo.org/records/23119225)
-    - [beyond constant fault rates: reliability bounds for gated computation and semantic mechanization](https://zenodo.org/records/23293740)
-    - [risk-gated mechanization: severity, verifiability, and decisions invariant to the executor's error law](https://zenodo.org/records/23324667)
-    - [allocation and coordination under scarce resources: admissible routing, prices, review sets, and containment for gated work](https://zenodo.org/records/23449199)
-    - consider this work as part of foundry pre-crystalized theory if you will...
+and crystal - its a corpus of lean proofs underlying the foundry GROUNDING it in assumptions and axioms.
+
+autoprover core is really a crystal core.
+
+foundry is not one program: its an idea which can be adapted.
+
+consider producing game software and control software for airplane. you cannot model a producing engine in same way: one accepts bugs as normal - fix can be done in next release - but if other one has a bug, well not good.
+
+so foundry can have different assumptions and definitions but - the core - is invariant.
+
+model of such foundry is in the crystal - deepest grounding possible.
+
+variant theorems are also to be added to the crystal as need grows but really every foundry build is better built to a larger crystal which grows.
+
+ive built 4 iterations of foundry and i postponed the work on 5th - too large of a project and started way too early. what i DO REALLY NOW -- is elements NEEDED for the foundry, ie protocls are the nervous system, used to build coded elemeents, so most items are MECHANICAL (code) with LLMs only in places where we need semantic openeness or coding is too expensive.
+
+every pillar mentioned above is really a pillar of the foundry... those builds are private and not really worthy sharing.
+
+as mentioned, i now focus on 3 pillars that first need to be well developed before i consider reopening the full foundry implementation.
+
+i do activley work on implementing all 3 pillars in my own systems, kind of simple protofoundry, directly applying mechanization to my subsystems, one item at a time.
+
+building from bottom up rather from top down.
+
+of course none of the steps here are easy or really manageable by one person but i think steps are feasible and necessary longterm for llm-generated code in serious enough systems.
+
+autonomous artefact-producing-systems still need to be easily auditable, person-overridable and safe -- that's the point of "shift left" move: reduce problem-source surfaces to specs and mechanize most elements so no hidden non-wanted intent leaks into produced artefacts (in general, we talk about code, i.e commit or an application as primary example of a produced artefact).
+
+## papers
+
+i looked for existing papers on the subject and 'did not find the same synthesis or threshold formulation', to be more precise, so i prepared few preprints.
+
+then it grew and now its really a precrystallized foundry theory in preprint-form.
+
+it kind of helps with organization of theory but also allows easier sharing. list below is autocurated:
+
+1. [A Fault-Tolerance Threshold for Gated Agentic Computation: Reliable Long-Horizon Work from Unreliable Executors](https://zenodo.org/records/20820968) — Models work as segments checked by imperfect gates. Under stated assumptions, more gates can extend reliable work, but shared blind spots limit that extension.
+2. [Generated Gates Inherit Their Generator's Blind Spots: A Diversity Floor for Self-Generated Verification](https://zenodo.org/records/20837102) — Models why checks generated within one model family retain that family's blind spots. Reducing this limit requires a source that can distinguish faults the family cannot.
+3. [Escape, Cost, and Correlation at the Verification Floor of Gated Agentic Computation](https://zenodo.org/records/21456783) — Studies how faults that pass verification affect larger outputs. It also compares verification costs and examines faults that share a source.
+4. [Progressive Semantic Mechanization: Compiling Intellectual Work into Deterministic Programs with Typed Semantic Holes](https://zenodo.org/records/23119225) — Models work as a program with typed gaps for model or human calls. It studies when acceptance checks can support moving that work to deterministic programs.
+5. [Beyond Constant Fault Rates: Reliability Bounds for Gated Computation and Semantic Mechanization](https://zenodo.org/records/23293740) — Examines which earlier reliability results hold when fault rates change, work segments depend on each other, or retries retain defects. It separates results that still hold from formulas that need replacement.
+6. [Risk-Gated Mechanization: Severity, Verifiability, and Decisions Invariant to the Executor's Error Law](https://zenodo.org/records/23324667) — Adds fault severity and a risk budget to decisions about replacing work with deterministic programs. It gives conditions under which that replacement is required, allowed, or forbidden.
+7. [Allocation and Coordination under Scarce Resources: Admissible Routing, Prices, Review Sets, and Containment for Gated Work](https://zenodo.org/records/23449199) — Studies how to share limited resources among work options that meet their safety conditions. It distinguishes resource allocation from executable schedules and examines the value of reviews.
+8. [Acceptance as a Protocol for Delegated Work: Claims, Failure Witnesses and Refusal](https://zenodo.org/records/23482715) — Describes a consumer's specification, a producer's claims and evidence, and a recorded acceptance decision. Claims receive weight only with a recorded failure witness and a command that can be run again; gaps remain visible.
+
+simulations: [gated-computation-sim](https://github.com/ivmat/gated-computation-sim).
 
 ## some thoughts on llms
 
 i consider llms necessary but kind of like mitochnordria is for cell. yes, you would not have complex mulicellular organisms without it but still its not the main target. its a neccessray ingreedeint (not ideal comparison but - just for scale of multiceluar organism and systems i woudl say llms could build)
 
-another comparisson i like to use: llms used today are like 18th century clerks, they do everything manually, or maybe build themselves some useful tools. to get "nonviby" output we need to first gate but maybe more importantly formalize the way work output is combined into larger outputs.
+another comparisson id to use: llms used today are like 18th century clerks, they do everything manually, or maybe build themselves some useful tools. to get "nonviby" output we need to first gate but maybe more importantly formalize the way work output is combined into larger outputs.
 
 ## some thoughts on mathematics
 
-i think the future needs more mathematicians, not fewer. machines will increasingly produce the proofs... but - what i consider at least, mathematics is the science of structures: every possible combination of definitions, axioms and logics (what does this not cover?). point is people with math bacground are good with formalizations and generalizations and this is something really missing in the vibed world.
+i think the future needs more mathematicians, not fewer. machines will increasingly produce the proofs... but - what i consider at least, mathematics is the science (or if you want to be more strict, investigation) of structures: every possible combination of definitions, axioms and logics (what does this not cover? --it does not cover meassurments, the measurement part is the science. rest is math imho). point is people with math bacground are good with formalizations and generalizations and this is something really missing in the vibed world.
+
+## me
+
+- masters in math and CS
+- 10+ years in Erlang systems
 
 ## pretty readme
 
-_(update, llm-filled 2026-10-19: the pretty readme is now a neutral technical overview of the work, written by an llm from this page and the public repos.)_
-
-i propose you read [pretty readme](pretty_readme.md). its not just pretty, its refined and more accurate representation of ideas i wanted to share. i dont have patience for it all, and llms are  grammarly for idea expresion -- steering the llm output is orders of magnitute simpler than writing it precisely myself, especially when talking about rigourous things. i do review it and i find it more clearly represents the ideas i want to share. i still keep this readme handwritten, with all the roughness it brings since its direct output of me typing on the keyboard.
-
-- one of only handwritten texts in the repos i own is this one -- rest are LLM produced but mostly reviewed/adapted. repos act as holders of product, with its document and maintance info. but even more, they hold llm-longterm memory about how to act and work in the repo so it may be sometimes difficult to navigate. i've tried to keep it tidy, acceptance-format is clean as it can be comparable to the rs-verified-der. at one point i will audit/clean up rs-verified-der itself, but this is not my current priority. priority is that repos do not overstate their results and claims while also not losing the history and all important data (and rules for llm workers). i will at one point audit and clean up things, but first need learning on what is best approach. i've addopted simple technical english (where possible) and arc42 organization which seems to keep repos more clean.
-
-- llms used are claude as main think and workhorse, chatgpt as cross class reviewer. i dont consider this critical thing: work done by llms may be considered nondeterministic programing and with sound and correct proofs being the target of FV work we could assume imporant thing is that llms need to be "good enough heuristic" to be able to jump from local maximas when searching for a good proof for a certain item. i.e FV has strong oracles therefore llm failures may be local failure but longterm oracle-grounding should straighten any local failure, at least when we talk about proofs.
+[pretty readme](pretty_readme.md) — claude's neutral view of the system, written from this page and the public repos.
