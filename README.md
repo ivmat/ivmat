@@ -171,6 +171,8 @@ companion paper, outside the series numbering:
 
 simulations: [gated-computation-sim](https://github.com/ivmat/gated-computation-sim).
 
+corrections: [known errors in these papers](https://doi.org/10.5281/zenodo.25166220).
+
 ## some thoughts on llms
 
 i consider llms necessary but kind of like mitochnordria is for cell. yes, you would not have complex mulicellular organisms without it but still its not the main target. its a neccessray ingreedeint (not ideal comparison but - just for scale of multiceluar organism and systems i woudl say llms could build)
