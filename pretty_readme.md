@@ -105,12 +105,12 @@ would be too expensive.
 
 ## The papers
 
-Fourteen preprints, the thirteen-part gated-computation series and one companion paper, develop the theory: reliability
+Fifteen preprints, the fourteen-part gated-computation series and one companion paper, develop the theory: reliability
 thresholds for gated work, the blind spots of self-generated checks, the cost and correlation of faults that checks
 miss, mechanization of intellectual work, varying fault rates, risk-gated decisions, allocation under scarce
 resources, acceptance as a protocol, the structure of organized systems, acceptance as admission, semantic closure
-at the type layer, least authority per work item, audited reuse of admitted judgments, and gating by
-authenticated intent. They are listed in the
+at the type layer, least authority per work item, audited reuse of admitted judgments, gating by
+authenticated intent, and the inertia of intents against change. They are listed in the
 [README](README.md#papers); simulations are in [gated-computation-sim](https://github.com/ivmat/gated-computation-sim).
 
 ## Limits
