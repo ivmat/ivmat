@@ -98,6 +98,11 @@ LLMs, where gating and validation are part of the artefact itself. It is an idea
 software and aircraft control software need different assumptions on the same invariant core. **Crystal** is a
 corpus of Lean proofs that grounds Foundry in stated axioms and assumptions; autoprover-core is its public core.
 
+Since December 2026 the term has a written definition, in paper 15,
+[The Foundry Engine: Definitions](https://zenodo.org/records/25391285). A gated foundry is an organization of systems
+that produces artefacts, with a kernel that admits every change. The foundry engine is the invariant core: twelve
+conditions that a gated foundry meets. The paper does not claim that any built system meets them.
+
 The author built four iterations and paused the fifth, because it was too large and started too early. He now builds
 the parts Foundry needs, from the bottom up: the three pillars first, used in the private systems one subsystem at a
 time. Most of those parts are deterministic code; LLMs fill only the tasks that need interpretation, or where code
@@ -105,12 +110,13 @@ would be too expensive.
 
 ## The papers
 
-Fifteen preprints, the fourteen-part gated-computation series and one companion paper, develop the theory: reliability
+Sixteen preprints, the fifteen-part gated-computation series and one companion paper, develop the theory: reliability
 thresholds for gated work, the blind spots of self-generated checks, the cost and correlation of faults that checks
 miss, mechanization of intellectual work, varying fault rates, risk-gated decisions, allocation under scarce
 resources, acceptance as a protocol, the structure of organized systems, acceptance as admission, semantic closure
 at the type layer, least authority per work item, audited reuse of admitted judgments, gating by
-authenticated intent, and the inertia of intents against change. They are listed in the
+authenticated intent, the inertia of intents against change, and the definitions of a gated foundry and the foundry
+engine. They are listed in the
 [README](README.md#papers); simulations are in [gated-computation-sim](https://github.com/ivmat/gated-computation-sim).
 
 ## Limits
